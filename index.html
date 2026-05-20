@@ -1,0 +1,1097 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bistro Nulè — Kňovice</title>
+<meta name="description" content="Bistro Nulè v Kňovicích — domácí točená zmrzlina, italská specialty káva, čerstvá focaccia a sezonní menu. Místo, kde se zastaví čas.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amatic+SC:wght@400;700&family=Josefin+Sans:wght@300;400;600&family=Oswald:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --r:#C74930;
+  --dark:#0A0A09;
+  --mid:#888580;
+  --light:#FAFAF8;
+  --cream:#F4EFE4;
+  --line:rgba(10,10,9,.08);
+}
+html{scroll-behavior:smooth}
+body{background:#fff;color:var(--dark);font-family:'Josefin Sans',sans-serif;padding-top:60px}
+::-webkit-scrollbar{width:3px}
+::-webkit-scrollbar-thumb{background:var(--dark)}
+img{display:block}
+
+/* ─────────────────────────────── NAV */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:300;
+  height:60px;background:rgba(255,255,255,.95);
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--line);
+  display:flex;align-items:center;padding:0 3rem;
+  transition:box-shadow .3s;
+}
+nav.scrolled{box-shadow:0 2px 24px rgba(0,0,0,.06)}
+.nav-logo{width:38px;margin-right:auto;mix-blend-mode:multiply;flex-shrink:0}
+.nav-links{display:flex;align-items:center}
+.nav-links a{
+  font-size:8.5px;letter-spacing:.3em;text-transform:uppercase;
+  color:var(--mid);text-decoration:none;
+  padding:0 1.4rem;height:60px;
+  display:inline-flex;align-items:center;
+  border-left:1px solid var(--line);
+  transition:color .2s;
+  white-space:nowrap;
+}
+.nav-links a:hover{color:var(--dark)}
+.nav-cta{
+  margin-left:.5rem;padding:9px 22px !important;
+  background:var(--dark) !important;color:#fff !important;
+  border-left:none !important;height:auto !important;
+  border-radius:0;transition:background .2s !important;
+}
+.nav-cta:hover{background:var(--r) !important;color:#fff !important}
+
+/* ─────────────────────────────── HERO */
+.hero{
+  min-height:100svh;
+  display:flex;flex-direction:column;
+  align-items:center;justify-content:center;
+  text-align:center;
+  padding:6rem 2rem 7rem;
+  position:relative;overflow:hidden;
+  gap:0;
+}
+.hero-bg-number{
+  position:absolute;top:50%;left:50%;transform:translate(-50%,-52%);
+  font-family:'Amatic SC',cursive;font-weight:700;
+  font-size:clamp(280px,44vw,560px);
+  color:rgba(10,10,9,.025);line-height:1;
+  pointer-events:none;user-select:none;white-space:nowrap;
+}
+.hero-logo{
+  width:128px;position:relative;z-index:1;
+  mix-blend-mode:multiply;margin-bottom:3rem;
+}
+.hero-kicker{
+  font-size:8px;letter-spacing:.6em;text-transform:uppercase;
+  color:var(--r);position:relative;z-index:1;margin-bottom:1.4rem;
+}
+.hero-h1{
+  font-family:'Amatic SC',cursive;font-weight:700;
+  font-size:clamp(72px,13vw,168px);
+  color:var(--dark);line-height:.86;
+  position:relative;z-index:1;margin-bottom:2.2rem;
+}
+.hero-h1 em{font-style:normal;color:var(--r)}
+.hero-divider{
+  width:44px;height:1px;background:var(--dark);
+  margin:0 auto 2.2rem;position:relative;z-index:1;
+}
+.hero-sub{
+  font-size:9px;letter-spacing:.32em;text-transform:uppercase;
+  color:var(--mid);line-height:2.6;
+  position:relative;z-index:1;margin-bottom:2.8rem;
+}
+.hero-actions{display:flex;gap:1rem;justify-content:center;position:relative;z-index:1;flex-wrap:wrap}
+.btn-primary{
+  display:inline-block;padding:13px 44px;
+  background:var(--dark);color:#fff;
+  font-size:9px;letter-spacing:.3em;text-transform:uppercase;
+  text-decoration:none;transition:background .22s;
+}
+.btn-primary:hover{background:var(--r)}
+.btn-outline{
+  display:inline-block;padding:13px 44px;
+  border:1px solid rgba(10,10,9,.2);color:var(--dark);
+  font-size:9px;letter-spacing:.3em;text-transform:uppercase;
+  text-decoration:none;transition:border-color .22s,color .22s;
+}
+.btn-outline:hover{border-color:var(--dark);color:var(--dark)}
+.hero-footer{
+  position:absolute;bottom:0;left:0;right:0;
+  display:flex;justify-content:space-between;align-items:center;
+  padding:1.4rem 3rem;border-top:1px solid var(--line);
+}
+.hero-footer span{
+  font-size:8px;letter-spacing:.28em;text-transform:uppercase;color:var(--mid);
+}
+.hero-footer-dot{width:3px;height:3px;border-radius:50%;background:var(--r)}
+
+/* ─────────────────────────────── FILOSOFIE STRIP */
+.strip{background:var(--dark);padding:3.5rem 3rem}
+.strip-inner{
+  max-width:1060px;margin:0 auto;
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:0;
+}
+.strip-item{
+  padding:0 3rem;
+  border-right:1px solid rgba(255,255,255,.07);
+  text-align:center;
+}
+.strip-item:first-child{padding-left:0}
+.strip-item:last-child{border-right:none;padding-right:0}
+.strip-icon{
+  font-family:'Amatic SC',cursive;font-size:52px;font-weight:700;
+  color:var(--r);line-height:1;margin-bottom:.7rem;
+}
+.strip-title{
+  font-family:'Amatic SC',cursive;font-size:28px;font-weight:700;
+  color:#fff;margin-bottom:.5rem;
+}
+.strip-desc{
+  font-size:8.5px;letter-spacing:.12em;text-transform:uppercase;
+  color:rgba(255,255,255,.3);line-height:2;
+}
+
+/* ─────────────────────────────── SHARED */
+.section{padding:7rem 3rem}
+.section-inner{max-width:1060px;margin:0 auto}
+.eyebrow{
+  font-size:8px;letter-spacing:.5em;text-transform:uppercase;
+  color:var(--r);display:flex;align-items:center;gap:1.4rem;margin-bottom:3rem;
+}
+.eyebrow::after{content:'';flex:0 0 36px;height:1px;background:var(--r);opacity:.35}
+.section-h2{
+  font-family:'Amatic SC',cursive;font-weight:700;
+  font-size:clamp(52px,6.5vw,90px);
+  margin-bottom:3.5rem;line-height:.93;
+}
+.section-h2 em{font-style:normal;color:var(--r)}
+
+/* ─────────────────────────────── PŘÍBĚH */
+.story{background:var(--light)}
+.story-grid{display:grid;grid-template-columns:1fr 1fr;gap:7rem;align-items:center}
+.story-text{font-size:10px;letter-spacing:.08em;color:var(--mid);line-height:2.5}
+.story-text p+p{margin-top:1.4em}
+.story-text strong{color:var(--dark);font-weight:600}
+.story-photo{aspect-ratio:4/5;overflow:hidden;position:relative}
+.story-photo img{width:100%;height:100%;object-fit:cover;filter:grayscale(.15) contrast(1.03);transition:filter .5s}
+.story-photo:hover img{filter:grayscale(0) contrast(1)}
+.story-quote{
+  margin-top:3rem;padding:2rem 2.5rem;
+  border-left:2px solid var(--r);
+  background:#fff;
+}
+.story-quote p{
+  font-family:'Amatic SC',cursive;font-size:32px;font-weight:700;
+  color:var(--dark);line-height:1.2;
+}
+.story-quote cite{
+  display:block;margin-top:.8rem;
+  font-size:8px;letter-spacing:.3em;text-transform:uppercase;
+  color:var(--mid);font-style:normal;
+}
+
+/* ─────────────────────────────── HODNOTY */
+.values{background:#fff;padding:5rem 3rem}
+.values-inner{max-width:1060px;margin:0 auto}
+.values-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:2px}
+.value-card{background:var(--light);padding:2.8rem 2.2rem}
+.value-num{
+  font-family:'Amatic SC',cursive;font-size:60px;font-weight:700;
+  color:var(--r);opacity:.18;line-height:1;margin-bottom:1.2rem;
+}
+.value-title{
+  font-family:'Amatic SC',cursive;font-size:32px;font-weight:700;
+  color:var(--dark);margin-bottom:.8rem;
+}
+.value-desc{font-size:9px;letter-spacing:.1em;color:var(--mid);line-height:2.2}
+
+/* ─────────────────────────────── NABÍDKA */
+.menu-section{background:var(--light)}
+.menu-intro{
+  display:grid;grid-template-columns:1fr 1fr;gap:5rem;
+  align-items:end;margin-bottom:4rem;
+}
+.menu-desc{font-size:9.5px;letter-spacing:.08em;color:var(--mid);line-height:2.4;align-self:end}
+
+/* Menu kategorie s položkami */
+.menu-cats{display:grid;grid-template-columns:1fr 1fr;gap:3px}
+.menu-cat{background:#fff;padding:3rem 3rem 2.5rem}
+.menu-cat-full{grid-column:span 2}
+.menu-cat-header{
+  display:flex;align-items:center;gap:1.5rem;
+  margin-bottom:2.2rem;padding-bottom:1.2rem;
+  border-bottom:1px solid var(--line);
+}
+.menu-cat-icon{
+  font-family:'Amatic SC',cursive;font-size:40px;font-weight:700;
+  color:var(--r);line-height:1;
+}
+.menu-cat-title{
+  font-family:'Amatic SC',cursive;font-size:36px;font-weight:700;
+  color:var(--dark);
+}
+.menu-cat-sub{font-size:8px;letter-spacing:.3em;text-transform:uppercase;color:var(--mid);margin-top:.2rem}
+.menu-items{display:grid;gap:0}
+.menu-item{
+  display:flex;justify-content:space-between;align-items:baseline;
+  padding:.85rem 0;border-bottom:1px solid var(--line);gap:2rem;
+}
+.menu-item:last-child{border-bottom:none}
+.menu-item-l{}
+.menu-item-name{
+  font-family:'Amatic SC',cursive;font-size:24px;font-weight:700;
+  color:var(--dark);margin-bottom:.15rem;
+}
+.menu-item-desc{font-size:8.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--mid)}
+.menu-item-price{
+  font-family:'Amatic SC',cursive;font-size:24px;font-weight:700;
+  color:var(--r);flex-shrink:0;white-space:nowrap;
+}
+
+/* Focaccia photo grid inside menu cat */
+.menu-cat-photos{
+  display:grid;grid-template-columns:1fr 1fr;gap:2px;margin-top:1.5rem;
+}
+.menu-cat-photo{aspect-ratio:3/2;overflow:hidden;filter:grayscale(.2)}
+.menu-cat-photo img{width:100%;height:100%;object-fit:cover;transition:transform .4s}
+.menu-cat-photo:hover img{transform:scale(1.04)}
+.menu-cat-photo:hover{filter:grayscale(0)}
+
+/* ─────────────────────────────── SEZÓNNÍ SPECIALITY */
+.seasonal{background:#fff}
+.seasonal-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px}
+.seasonal-card{overflow:hidden;position:relative}
+.seasonal-photo{aspect-ratio:3/4;overflow:hidden;filter:grayscale(.25)}
+.seasonal-photo img{width:100%;height:100%;object-fit:cover;transition:transform .5s,filter .4s}
+.seasonal-card:hover .seasonal-photo img{transform:scale(1.06)}
+.seasonal-card:hover .seasonal-photo{filter:grayscale(0)}
+.seasonal-body{padding:1.8rem 1.8rem 2.2rem;background:#fff}
+.seasonal-tag{
+  font-size:8px;letter-spacing:.35em;text-transform:uppercase;
+  color:var(--r);margin-bottom:.6rem;
+}
+.seasonal-name{
+  font-family:'Amatic SC',cursive;font-size:36px;font-weight:700;
+  color:var(--dark);margin-bottom:.5rem;
+}
+.seasonal-desc{font-size:9px;letter-spacing:.08em;color:var(--mid);line-height:2.1}
+.seasonal-price{
+  font-family:'Amatic SC',cursive;font-size:28px;font-weight:700;
+  color:var(--dark);margin-top:.8rem;
+}
+
+/* ─────────────────────────────── CENÍK KOMPLETNÍ */
+.pricelist{background:var(--dark)}
+.pricelist .eyebrow{color:rgba(199,73,48,.75)}
+.pricelist .eyebrow::after{background:var(--r);opacity:.18}
+.pricelist .section-h2{color:#F4EFE4}
+.pricelist .section-h2 em{color:var(--r)}
+.price-cols{display:grid;grid-template-columns:repeat(3,1fr);gap:3rem}
+.price-col-title{
+  font-size:8px;letter-spacing:.45em;text-transform:uppercase;
+  color:var(--r);margin-bottom:1.8rem;padding-bottom:1rem;
+  border-bottom:1px solid rgba(255,255,255,.07);
+}
+.p-item{
+  display:flex;justify-content:space-between;align-items:baseline;
+  padding:.7rem 0;border-bottom:1px solid rgba(255,255,255,.04);gap:1rem;
+}
+.p-name{font-family:'Amatic SC',cursive;font-size:22px;font-weight:700;color:#F4EFE4}
+.p-note{font-size:7.5px;letter-spacing:.12em;text-transform:uppercase;color:rgba(244,239,228,.2);margin-top:.15rem}
+.p-price{font-family:'Amatic SC',cursive;font-size:22px;font-weight:700;color:var(--r);flex-shrink:0}
+
+/* ─────────────────────────────── GALERIE */
+.gallery{background:var(--light);padding:5rem 3rem}
+.gallery-inner{max-width:1060px;margin:0 auto}
+.gallery-top{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:2.5rem}
+.gallery-grid{
+  display:grid;
+  grid-template-columns:repeat(12,1fr);
+  grid-template-rows:220px 220px;
+  gap:3px;
+}
+.g-item{overflow:hidden;filter:grayscale(.25)}
+.g-item img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s,filter .4s}
+.g-item:hover img{transform:scale(1.05)}
+.g-item:hover{filter:grayscale(0)}
+.g-1{grid-column:span 5;grid-row:span 2}
+.g-2{grid-column:span 4}
+.g-3{grid-column:span 3}
+.g-4{grid-column:span 3}
+.g-5{grid-column:span 4}
+
+/* ─────────────────────────────── RECENZE */
+.reviews{background:#fff}
+.reviews-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px}
+.review-card{background:var(--light);padding:2.8rem 2.5rem}
+.review-stars{color:var(--r);font-size:14px;letter-spacing:.2em;margin-bottom:1.4rem}
+.review-text{
+  font-family:'Amatic SC',cursive;font-size:26px;font-weight:400;
+  color:var(--dark);line-height:1.35;margin-bottom:1.6rem;
+}
+.review-author{font-size:8px;letter-spacing:.3em;text-transform:uppercase;color:var(--mid)}
+.review-source{color:var(--r);margin-left:.5rem}
+
+/* ─────────────────────────────── INSTAGRAM STRIP */
+.insta{background:var(--dark);padding:4rem 3rem;text-align:center}
+.insta-inner{max-width:600px;margin:0 auto}
+.insta h2{
+  font-family:'Amatic SC',cursive;font-size:56px;font-weight:700;
+  color:#fff;margin-bottom:.8rem;
+}
+.insta p{font-size:9px;letter-spacing:.22em;text-transform:uppercase;color:rgba(255,255,255,.3);margin-bottom:2rem}
+.insta a{
+  display:inline-block;padding:12px 40px;
+  border:1px solid rgba(255,255,255,.2);color:rgba(255,255,255,.5);
+  font-size:9px;letter-spacing:.3em;text-transform:uppercase;
+  text-decoration:none;transition:all .2s;
+}
+.insta a:hover{border-color:#fff;color:#fff}
+
+/* ─────────────────────────────── KONTAKT */
+.contact{background:var(--light)}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:6rem;align-items:start}
+.contact-info{display:grid;gap:2.5rem}
+.contact-block{}
+.contact-label{
+  font-size:8px;letter-spacing:.45em;text-transform:uppercase;
+  color:var(--r);margin-bottom:.7rem;
+}
+.contact-value{
+  font-family:'Amatic SC',cursive;font-size:28px;font-weight:700;
+  color:var(--dark);line-height:1.45;
+}
+.contact-value a{color:var(--dark);text-decoration:none;border-bottom:1px solid rgba(10,10,9,.15)}
+.contact-value a:hover{color:var(--r);border-color:var(--r)}
+.hours-grid{display:grid;gap:0}
+.hour-row{
+  display:flex;justify-content:space-between;
+  padding:.65rem 0;border-bottom:1px solid var(--line);
+  font-size:9px;letter-spacing:.1em;
+}
+.hour-day{color:var(--mid)}
+.hour-time{font-weight:600;color:var(--dark)}
+.hour-row.today .hour-day{color:var(--r)}
+.hour-row.today .hour-time{color:var(--r)}
+.map-wrap{
+  aspect-ratio:1/1;background:#EDEAE3;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:1rem;position:relative;overflow:hidden;
+}
+.map-wrap::before{
+  content:'';position:absolute;inset:0;
+  background:
+    repeating-linear-gradient(0deg,transparent,transparent 39px,rgba(10,10,9,.04) 39px,rgba(10,10,9,.04) 40px),
+    repeating-linear-gradient(90deg,transparent,transparent 39px,rgba(10,10,9,.04) 39px,rgba(10,10,9,.04) 40px);
+}
+.map-pin{
+  width:52px;height:52px;border-radius:50%;
+  background:#fff;border:1px solid rgba(10,10,9,.1);
+  display:flex;align-items:center;justify-content:center;
+  position:relative;z-index:1;
+  box-shadow:0 2px 16px rgba(0,0,0,.08);
+}
+.map-pin svg{width:22px;height:22px;fill:none;stroke:var(--r);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.map-label{
+  font-size:9px;letter-spacing:.25em;text-transform:uppercase;
+  color:rgba(10,10,9,.4);position:relative;z-index:1;text-align:center;line-height:2;
+}
+.map-link{
+  position:relative;z-index:1;
+  font-size:8.5px;letter-spacing:.2em;text-transform:uppercase;
+  color:var(--r);text-decoration:none;border-bottom:1px solid rgba(199,73,48,.3);
+}
+.map-link:hover{border-color:var(--r)}
+
+/* ─────────────────────────────── FOOTER */
+footer{
+  background:var(--dark);
+  padding:4rem 3rem 3rem;
+}
+.footer-top{
+  display:grid;grid-template-columns:1fr 1fr 1fr;
+  gap:3rem;padding-bottom:3rem;
+  border-bottom:1px solid rgba(255,255,255,.06);
+  margin-bottom:2rem;
+}
+.footer-brand{}
+.footer-logo-img{width:56px;mix-blend-mode:screen;margin-bottom:1.5rem}
+.footer-tagline{
+  font-family:'Amatic SC',cursive;font-size:24px;font-weight:400;
+  color:rgba(255,255,255,.3);line-height:1.4;max-width:200px;
+}
+.footer-col-title{
+  font-size:8px;letter-spacing:.4em;text-transform:uppercase;
+  color:rgba(255,255,255,.2);margin-bottom:1.5rem;
+}
+.footer-links{display:grid;gap:.6rem}
+.footer-links a{
+  font-size:9px;letter-spacing:.12em;text-transform:uppercase;
+  color:rgba(255,255,255,.32);text-decoration:none;transition:color .2s;
+}
+.footer-links a:hover{color:#fff}
+.footer-contact-item{
+  font-size:9px;letter-spacing:.08em;
+  color:rgba(255,255,255,.28);line-height:2;
+}
+.footer-bottom{
+  display:flex;justify-content:space-between;align-items:center;
+  flex-wrap:wrap;gap:1rem;
+}
+.footer-copy{font-size:8px;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.15)}
+.footer-social{display:flex;gap:1.5rem}
+.footer-social a{
+  font-size:8px;letter-spacing:.2em;text-transform:uppercase;
+  color:rgba(255,255,255,.22);text-decoration:none;transition:color .2s;
+}
+.footer-social a:hover{color:var(--r)}
+
+/* ─────────────────────────────── RESPONSIVE */
+@media(max-width:1024px){
+  .price-cols{grid-template-columns:1fr 1fr}
+  .values-grid{grid-template-columns:1fr 1fr}
+  .footer-top{grid-template-columns:1fr 1fr}
+}
+@media(max-width:768px){
+  body{padding-top:54px}
+  nav{height:54px;padding:0 1.5rem}
+  .nav-links a{padding:0 1rem}
+  .section{padding:5rem 1.5rem}
+  .story-grid,.menu-intro,.contact-grid{grid-template-columns:1fr;gap:3rem}
+  .menu-cats{grid-template-columns:1fr}
+  .menu-cat-full{grid-column:span 1}
+  .seasonal-grid{grid-template-columns:1fr 1fr}
+  .reviews-grid{grid-template-columns:1fr}
+  .values-grid{grid-template-columns:1fr 1fr}
+  .price-cols{grid-template-columns:1fr}
+  .gallery-grid{
+    grid-template-columns:1fr 1fr;
+    grid-template-rows:auto;
+  }
+  .g-1,.g-2,.g-3,.g-4,.g-5{grid-column:span 1;grid-row:span 1;aspect-ratio:4/3}
+  .strip-inner{grid-template-columns:1fr}
+  .strip-item{padding:1.5rem 0;border-right:none;border-bottom:1px solid rgba(255,255,255,.07);text-align:left}
+  .strip-item:last-child{border-bottom:none}
+  .footer-top{grid-template-columns:1fr}
+  .hero-footer{padding:1.2rem 1.5rem}
+  .nav-cta{display:none}
+}
+@media(max-width:480px){
+  .seasonal-grid{grid-template-columns:1fr}
+  .values-grid{grid-template-columns:1fr}
+  .hero-h1{font-size:clamp(64px,18vw,120px)}
+}
+</style>
+</head>
+<body>
+
+<!-- ══════════════════════════════════
+     NAV
+════════════════════════════════════ -->
+<nav id="nav">
+  <img class="nav-logo" src="images/logo.png" alt="Nulè">
+  <div class="nav-links">
+    <a href="#pribeh">Náš příběh</a>
+    <a href="#nabidka">Nabídka</a>
+    <a href="#cenik">Ceník</a>
+    <a href="#galerie">Fotky</a>
+    <a href="#kontakt">Kontakt</a>
+    <a href="#kontakt" class="nav-cta">Jak nás najdeš</a>
+  </div>
+</nav>
+
+<!-- ══════════════════════════════════
+     HERO
+════════════════════════════════════ -->
+<section class="hero">
+  <div class="hero-bg-number">0</div>
+  <img class="hero-logo" src="images/logo.png" alt="Nulè">
+  <div class="hero-kicker">Kňovice &nbsp;&middot;&nbsp; Bistro &amp; Kavárna</div>
+  <h1 class="hero-h1">Místo,<br>kde se <em>zastaví</em><br>čas.</h1>
+  <div class="hero-divider"></div>
+  <p class="hero-sub">
+    Točená zmrzlina &nbsp;&middot;&nbsp; Italská specialty káva<br>
+    Focaccia &nbsp;&middot;&nbsp; Avokádový toast &nbsp;&middot;&nbsp; Dortíky
+  </p>
+  <div class="hero-actions">
+    <a class="btn-primary" href="#nabidka">Prohlédnout nabídku</a>
+    <a class="btn-outline" href="#pribeh">Náš příběh</a>
+  </div>
+  <div class="hero-footer">
+    <span>Otevřeno denně</span>
+    <div class="hero-footer-dot"></div>
+    <span>8:00 – 18:00</span>
+    <div class="hero-footer-dot"></div>
+    <span>Kňovice, Středočeský kraj</span>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════
+     FILOSOFIE STRIP
+════════════════════════════════════ -->
+<div class="strip">
+  <div class="strip-inner">
+    <div class="strip-item">
+      <div class="strip-icon">0</div>
+      <div class="strip-title">Od nuly</div>
+      <div class="strip-desc">Zmrzlina, pečivo i sirupy<br>děláme sami každý den</div>
+    </div>
+    <div class="strip-item">
+      <div class="strip-icon">∞</div>
+      <div class="strip-title">Každý den čerstvé</div>
+      <div class="strip-desc">Co neodejde dnes,<br>neprodáme zítra</div>
+    </div>
+    <div class="strip-item">
+      <div class="strip-icon">♥</div>
+      <div class="strip-title">S láskou k detailu</div>
+      <div class="strip-desc">Záleží nám na každém<br>šálku i každém soustu</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════
+     NÁŠ PŘÍBĚH
+════════════════════════════════════ -->
+<section class="section story" id="pribeh">
+  <div class="section-inner">
+    <div class="story-grid">
+      <div>
+        <div class="eyebrow">Náš příběh</div>
+        <h2 class="section-h2" style="margin-bottom:2rem">Malé bistro<br>s <em>velkou</em> duší.</h2>
+        <div class="story-text">
+          <p>Nulè vzniklo z jednoduché touhy — začít od nuly. Bez kompromisů, bez polotovarů, bez toho, co se jen tváří jako dobré jídlo.</p>
+          <p>Věděli jsme jedno: <strong>točenou zmrzlinu si budeme dělat sami</strong>. Každý den, z čerstvého mléka a ovoce od místních farmářů. Focacciu pečeme od brzkého rána, aby byla na pultu ještě teplá. Kávu vaříme ze single origin zrn od malých pražíren — protože věříme, že dobrý šálek není náhoda, ale volba.</p>
+          <p>Jsme v Kňovicích a chceme být místem, kam se člověk rád vrátí. Ne proto, že je to nejbližší kavárna — ale proto, že to tu prostě chutná.</p>
+        </div>
+        <div class="story-quote">
+          <p>„Chtěli jsme místo, kde bychom sami rádi seděli. Tak jsme ho otevřeli."</p>
+          <cite>— Zakladatelé Nulè</cite>
+        </div>
+      </div>
+      <div class="story-photo">
+        <img src="images/interior-3.jpg" alt="Interiér Bistro Nulè">
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════
+     NABÍDKA
+════════════════════════════════════ -->
+<section class="section menu-section" id="nabidka">
+  <div class="section-inner">
+    <div class="menu-intro">
+      <div>
+        <div class="eyebrow">Nabídka</div>
+        <h2 class="section-h2" style="margin-bottom:0">Co u nás<br><em>najdeš.</em></h2>
+      </div>
+      <p class="menu-desc">Nabídka se mění podle sezony a dostupnosti čerstvých surovin. Co vidíš níže, je naše stálá základna — vše ostatní závisí na tom, co nám příroda právě dává.</p>
+    </div>
+
+    <div class="menu-cats">
+
+      <!-- KÁVA -->
+      <div class="menu-cat">
+        <div class="menu-cat-header">
+          <div class="menu-cat-icon">☕</div>
+          <div>
+            <div class="menu-cat-title">Káva</div>
+            <div class="menu-cat-sub">Italská specialty · Single origin</div>
+          </div>
+        </div>
+        <div class="menu-items">
+          <div class="menu-item">
+            <div class="menu-item-l">
+              <div class="menu-item-name">Espresso</div>
+              <div class="menu-item-desc">Single origin · rotující výběr</div>
+            </div>
+            <div class="menu-item-price">55 Kč</div>
+          </div>
+          <div class="menu-item">
+            <div class="menu-item-l">
+              <div class="menu-item-name">Doppio</div>
+              <div class="menu-item-desc">Dvojitý espresso</div>
+            </div>
+            <div class="menu-item-price">65 Kč</div>
+          </div>
+          <div class="menu-item">
+            <div class="menu-item-l">
+              <div class="menu-item-name">Cappuccino</div>
+              <div class="menu-item-desc">Klasika · mikropěna</div>
+            </div>
+            <div class="menu-item-price">79 Kč</div>
+          </div>
+          <div class="menu-item">
+            <div class="menu-item-l">
+              <div class="menu-item-name">Flat white</div>
+              <div class="menu-item-desc">Silná káva, méně mléka</div>
+            </div>
+            <div class="menu-item-price">85 Kč</div>
+          </div>
+          <div class="menu-item">
+            <div class="menu-item-l">
+              <div class="menu-item-name">Latte</div>
+            </div>
+            <div class="menu-item-price">89 Kč</div>
+          </div>
+          <div class="menu-item">
+            <div class="menu-item-l">
+              <div class="menu-item-name">Cortado</div>
+              <div class="menu-item-desc">Espresso + trocha mléka</div>
+            </div>
+            <div class="menu-item-price">69 Kč</div>
+          </div>
+          <div class="menu-item">
+            <div class="menu-item-l">
+              <div class="menu-item-name">Cold brew</div>
+              <div class="menu-item-desc">12 hodin louhovaný za studena</div>
+            </div>
+            <div class="menu-item-price">99 Kč</div>
+          </div>
+          <div class="menu-item">
+            <div class="menu-item-l">
+              <div class="menu-item-name">Matcha latte</div>
+              <div class="menu-item-desc">Ceremonial grade matcha</div>
+            </div>
+            <div class="menu-item-price">105 Kč</div>
+          </div>
+          <div class="menu-item">
+            <div class="menu-item-l">
+              <div class="menu-item-name">Horká čokoláda</div>
+              <div class="menu-item-desc">Valrhona · 70 % kakao</div>
+            </div>
+            <div class="menu-item-price">95 Kč</div>
+          </div>
+          <div class="menu-item">
+            <div class="menu-item-l">
+              <div class="menu-item-name">Čaj výběr</div>
+              <div class="menu-item-desc">Sypaný · měníme s sezonou</div>
+            </div>
+            <div class="menu-item-price">69 Kč</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ZMRZLINA -->
+      <div class="menu-cat">
+        <div class="menu-cat-header">
+          <div class="menu-cat-icon">❄</div>
+          <div>
+            <div class="menu-cat-title">Točená zmrzlina</div>
+            <div class="menu-cat-sub">Domácí výroba · každý den čerstvá</div>
+          </div>
+        </div>
+        <div class="menu-items">
+          <div class="menu-item">
+            <div class="menu-item-l">
+              <div class="menu-item-name">Zmrzlina v pohárku</div>
+              <div class="menu-item-desc">1 nebo 2 kopečky · výběr příchutě</div>
+            </div>
+            <div class="menu-item-price">od 49 Kč</div>
+          </div>
+          <div class="menu-item">
+            <div class="menu-item-l">
+              <div class="menu-item-name">Sezónní pohár</div>
+              <div class="menu-item-desc">2 kopečky · čerstvé ovoce · domácí topping</div>
+            </div>
+            <div class="menu-item-price">119 Kč</div>
+          </div>
+          <div class="menu-item">
+            <div class="menu-item-l">
+              <div class="menu-item-name">Affogato</div>
+              <div class="menu-item-desc">Vanilková zmrzlina zalitá double espressem</div>
+            </div>
+            <div class="menu-item-price">129 Kč</div>
+          </div>
+          <div class="menu-item">
+            <div class="menu-item-l">
+              <div class="menu-item-name">Zmrzlina s ovocem</div>
+              <div class="menu-item-desc">Kopeček · čerstvé sezonní ovoce · máta</div>
+            </div>
+            <div class="menu-item-price">109 Kč</div>
+          </div>
+        </div>
+        <div style="margin-top:1.5rem;padding-top:1.2rem;border-top:1px solid var(--line)">
+          <div class="menu-item-desc" style="line-height:2.2">
+            Aktuální příchutě: <strong style="color:var(--dark)">Vanilka bourbon &middot; Pistácie &middot; Citron &middot; Jahoda &middot; Čokoláda 72 %</strong><br>
+            Veganská varianta dostupná každý den.
+          </div>
+        </div>
+      </div>
+
+      <!-- JÍDLO — full width -->
+      <div class="menu-cat menu-cat-full">
+        <div class="menu-cat-header">
+          <div class="menu-cat-icon">◈</div>
+          <div>
+            <div class="menu-cat-title">Jídlo &amp; pečivo</div>
+            <div class="menu-cat-sub">Pečeno každý den od 7:00</div>
+          </div>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:0 4rem">
+          <div class="menu-items">
+            <div class="menu-item">
+              <div class="menu-item-l">
+                <div class="menu-item-name">Focaccia rosmarino</div>
+                <div class="menu-item-desc">Rozmarýn · fleur de sel · olivový olej</div>
+              </div>
+              <div class="menu-item-price">89 Kč</div>
+            </div>
+            <div class="menu-item">
+              <div class="menu-item-l">
+                <div class="menu-item-name">Focaccia al pomodoro</div>
+                <div class="menu-item-desc">Rajčata · bazalka · česnek</div>
+              </div>
+              <div class="menu-item-price">99 Kč</div>
+            </div>
+            <div class="menu-item">
+              <div class="menu-item-l">
+                <div class="menu-item-name">Avokádový toast</div>
+                <div class="menu-item-desc">Čerstvý chléb · avokádo · citron · chilli</div>
+              </div>
+              <div class="menu-item-price">149 Kč</div>
+            </div>
+            <div class="menu-item">
+              <div class="menu-item-l">
+                <div class="menu-item-name">Toast s vejcem</div>
+                <div class="menu-item-desc">Avokádo · poached vejce · dukkah</div>
+              </div>
+              <div class="menu-item-price">175 Kč</div>
+            </div>
+          </div>
+          <div class="menu-items">
+            <div class="menu-item">
+              <div class="menu-item-l">
+                <div class="menu-item-name">Croissant</div>
+                <div class="menu-item-desc">Máslový · denně čerstvý</div>
+              </div>
+              <div class="menu-item-price">55 Kč</div>
+            </div>
+            <div class="menu-item">
+              <div class="menu-item-l">
+                <div class="menu-item-name">Dort dne</div>
+                <div class="menu-item-desc">Mění se denně — ptejte se</div>
+              </div>
+              <div class="menu-item-price">85 Kč</div>
+            </div>
+            <div class="menu-item">
+              <div class="menu-item-l">
+                <div class="menu-item-name">Cheesecake</div>
+                <div class="menu-item-desc">New York style · sezonní coulis</div>
+              </div>
+              <div class="menu-item-price">95 Kč</div>
+            </div>
+            <div class="menu-item">
+              <div class="menu-item-l">
+                <div class="menu-item-name">Brownie</div>
+                <div class="menu-item-desc">Valrhona čokoláda · vlašské ořechy</div>
+              </div>
+              <div class="menu-item-price">79 Kč</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════
+     SEZÓNNÍ SPECIALITY
+════════════════════════════════════ -->
+<section class="section seasonal" id="sezona">
+  <div class="section-inner">
+    <div class="eyebrow">Sezónní nabídka</div>
+    <h2 class="section-h2">Co je teď<br><em>nejlepší.</em></h2>
+    <div class="seasonal-grid">
+      <div class="seasonal-card">
+        <div class="seasonal-photo">
+          <img src="https://images.unsplash.com/photo-1563805042-7684c019e1cb?w=600&q=80" alt="Točená zmrzlina">
+        </div>
+        <div class="seasonal-body">
+          <div class="seasonal-tag">Zmrzlina · Domácí výroba</div>
+          <div class="seasonal-name">Točená zmrzlina</div>
+          <div class="seasonal-desc">Děláme ji každý den od rána. Příchutě se mění se sezonními surovinami — teď je čas jahod, brzy přijdou maliny. Přijď se podívat, co je dnes.</div>
+          <div class="seasonal-price">od 49 Kč</div>
+        </div>
+      </div>
+      <div class="seasonal-card">
+        <div class="seasonal-photo">
+          <img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=600&q=80" alt="Specialty káva">
+        </div>
+        <div class="seasonal-body">
+          <div class="seasonal-tag">Káva · Letní specialita</div>
+          <div class="seasonal-name">Cold brew tonic</div>
+          <div class="seasonal-desc">Cold brew louhovaný 12 hodin, přelitý přes tonic water s plátkem citronu a lístky máty. Pro ty, kdo mají rádi kávu po svém.</div>
+          <div class="seasonal-price">119 Kč</div>
+        </div>
+      </div>
+      <div class="seasonal-card">
+        <div class="seasonal-photo">
+          <img src="https://images.unsplash.com/photo-1555507036-ab1f4038808a?w=600&q=80" alt="Čerstvá focaccia">
+        </div>
+        <div class="seasonal-body">
+          <div class="seasonal-tag">Pečivo · Každý den jinak</div>
+          <div class="seasonal-name">Focaccia dne</div>
+          <div class="seasonal-desc">Pečeme ji každé ráno. Základ je vždy stejný — měkké těsto, olivový olej, fleur de sel. Co je nahoře, závisí na tom, co zrovna roste.</div>
+          <div class="seasonal-price">od 89 Kč</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════
+     KOMPLETNÍ CENÍK
+════════════════════════════════════ -->
+<section class="section pricelist" id="cenik">
+  <div class="section-inner">
+    <div class="eyebrow">Ceník</div>
+    <h2 class="section-h2">Na čem si<br><em>pochutnáš.</em></h2>
+    <div class="price-cols">
+
+      <div>
+        <div class="price-col-title">Káva &amp; teplé nápoje</div>
+        <div class="p-item"><div><div class="p-name">Espresso</div><div class="p-note">Single origin</div></div><div class="p-price">55 Kč</div></div>
+        <div class="p-item"><div><div class="p-name">Doppio</div></div><div class="p-price">65 Kč</div></div>
+        <div class="p-item"><div><div class="p-name">Cappuccino</div></div><div class="p-price">79 Kč</div></div>
+        <div class="p-item"><div><div class="p-name">Flat white</div></div><div class="p-price">85 Kč</div></div>
+        <div class="p-item"><div><div class="p-name">Latte</div></div><div class="p-price">89 Kč</div></div>
+        <div class="p-item"><div><div class="p-name">Cortado</div></div><div class="p-price">69 Kč</div></div>
+        <div class="p-item"><div><div class="p-name">Matcha latte</div></div><div class="p-price">105 Kč</div></div>
+        <div class="p-item"><div><div class="p-name">Horká čokoláda</div></div><div class="p-price">95 Kč</div></div>
+        <div class="p-item"><div><div class="p-name">Čaj</div><div class="p-note">Sypaný výběr</div></div><div class="p-price">69 Kč</div></div>
+        <div style="margin-top:2rem">
+        <div class="price-col-title">Studené nápoje</div>
+        <div class="p-item"><div><div class="p-name">Cold brew</div><div class="p-note">12 h louhovaný</div></div><div class="p-price">99 Kč</div></div>
+        <div class="p-item"><div><div class="p-name">Cold brew tonic</div></div><div class="p-price">119 Kč</div></div>
+        <div class="p-item"><div><div class="p-name">Limonáda dne</div><div class="p-note">Domácí sirup</div></div><div class="p-price">79 Kč</div></div>
+        <div class="p-item"><div><div class="p-name">Voda Mattoni</div><div class="p-note">0,33 l</div></div><div class="p-price">45 Kč</div></div>
+        </div>
+      </div>
+
+      <div>
+        <div class="price-col-title">Jídlo &amp; pečivo</div>
+        <div class="p-item"><div><div class="p-name">Croissant</div><div class="p-note">Máslový</div></div><div class="p-price">55 Kč</div></div>
+        <div class="p-item"><div><div class="p-name">Focaccia rosmarino</div></div><div class="p-price">89 Kč</div></div>
+        <div class="p-item"><div><div class="p-name">Focaccia al pomodoro</div></div><div class="p-price">99 Kč</div></div>
+        <div class="p-item"><div><div class="p-name">Focaccia sezonní</div><div class="p-note">Mění se denně</div></div><div class="p-price">115 Kč</div></div>
+        <div class="p-item"><div><div class="p-name">Avokádový toast</div></div><div class="p-price">149 Kč</div></div>
+        <div class="p-item"><div><div class="p-name">Toast s poached vejcem</div></div><div class="p-price">175 Kč</div></div>
+        <div style="margin-top:2rem">
+        <div class="price-col-title">Dezerty</div>
+        <div class="p-item"><div><div class="p-name">Dort dne</div><div class="p-note">Mění se denně</div></div><div class="p-price">85 Kč</div></div>
+        <div class="p-item"><div><div class="p-name">Cheesecake</div></div><div class="p-price">95 Kč</div></div>
+        <div class="p-item"><div><div class="p-name">Brownie</div></div><div class="p-price">79 Kč</div></div>
+        </div>
+      </div>
+
+      <div>
+        <div class="price-col-title">Točená zmrzlina</div>
+        <div class="p-item"><div><div class="p-name">1 kopeček</div><div class="p-note">Pohár nebo kornout</div></div><div class="p-price">49 Kč</div></div>
+        <div class="p-item"><div><div class="p-name">2 kopečky</div></div><div class="p-price">85 Kč</div></div>
+        <div class="p-item"><div><div class="p-name">Zmrzlinový pohár</div><div class="p-note">2 kopečky + topping</div></div><div class="p-price">119 Kč</div></div>
+        <div class="p-item"><div><div class="p-name">Zmrzlina s ovocem</div><div class="p-note">1 kopeček + čerstvé ovoce</div></div><div class="p-price">109 Kč</div></div>
+        <div class="p-item"><div><div class="p-name">Affogato</div><div class="p-note">Espresso + vanilková zmrzlina</div></div><div class="p-price">129 Kč</div></div>
+        <div style="margin-top:2rem">
+        <div class="price-col-title">Snídaně set</div>
+        <div class="p-item"><div><div class="p-name">Káva + croissant</div><div class="p-note">Espresso nebo cappuccino</div></div><div class="p-price">119 Kč</div></div>
+        <div class="p-item"><div><div class="p-name">Káva + focaccia</div></div><div class="p-price">149 Kč</div></div>
+        <div class="p-item"><div><div class="p-name">Káva + toast</div><div class="p-note">Avokádový toast</div></div><div class="p-price">195 Kč</div></div>
+        </div>
+      </div>
+
+    </div>
+    <p style="margin-top:2.5rem;font-size:8.5px;letter-spacing:.12em;color:rgba(244,239,228,.2);text-transform:uppercase">
+      Všechny ceny jsou s DPH. Alergeny dostupné na vyžádání. Alternativní mléka (ovesné, mandlové, sojové) +10 Kč.
+    </p>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════
+     GALERIE
+════════════════════════════════════ -->
+<div class="gallery" id="galerie">
+  <div class="gallery-inner">
+    <div class="gallery-top">
+      <div>
+        <div class="eyebrow">Galerie</div>
+        <h2 class="section-h2" style="margin-bottom:0;font-size:clamp(40px,5vw,64px)">Podívej se<br>k nám <em>dovnitř.</em></h2>
+      </div>
+    </div>
+    <div class="gallery-grid">
+      <div class="g-item g-1"><img src="images/interior-1.jpg" alt="Interiér bistro"></div>
+      <div class="g-item g-2"><img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=700&q=80" alt="Káva"></div>
+      <div class="g-item g-3"><img src="https://images.unsplash.com/photo-1563805042-7684c019e1cb?w=500&q=80" alt="Zmrzlina"></div>
+      <div class="g-item g-4"><img src="images/interior-2.jpg" alt="Bar"></div>
+      <div class="g-item g-5"><img src="images/interior-3.jpg" alt="Detail interiéru"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════
+     RECENZE
+════════════════════════════════════ -->
+<section class="section reviews">
+  <div class="section-inner">
+    <div class="eyebrow">Co říkají hosté</div>
+    <h2 class="section-h2" style="margin-bottom:3.5rem">Jejich<br><em>slova.</em></h2>
+    <div class="reviews-grid">
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <div class="review-text">„Přijeli jsme náhodou cestou z výletu a zůstali dvě hodiny. Točená zmrzlina byla neskutečná — chutnala jako z Itálie, ne z mrazáku. Flat white taky výborný."</div>
+        <div class="review-author">Tereza K., Praha <span class="review-source">· Google recenze</span></div>
+      </div>
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <div class="review-text">„Bydlím kousek a Nulè je teď součástí mého víkendu. Focaccia vždycky čerstvá, káva konzistentní, obsluha lidská. Přesně to okolí potřebovalo."</div>
+        <div class="review-author">Martin H., Kňovice <span class="review-source">· Google recenze</span></div>
+      </div>
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <div class="review-text">„Avokádový toast s vejcem byl jeden z nejlepších, co jsem jedla. Interiér krásný, ticho, žádný shon. Přesně takové místo, kde si člověk opravdu odpočine."</div>
+        <div class="review-author">Adéla M., Benešov <span class="review-source">· Google recenze</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════
+     INSTAGRAM
+════════════════════════════════════ -->
+<div class="insta">
+  <div class="insta-inner">
+    <h2>Sleduj nás na Instagramu.</h2>
+    <p>Každý den nová příchuť zmrzliny, čerstvá focaccia z pece a zákulisí Nulè — vše na @nule.bistro</p>
+    <a href="#">Sledovat @nule.bistro</a>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════
+     KONTAKT
+════════════════════════════════════ -->
+<section class="section contact" id="kontakt">
+  <div class="section-inner">
+    <div class="contact-grid">
+      <div>
+        <div class="eyebrow">Kontakt</div>
+        <h2 class="section-h2" style="margin-bottom:3rem">Přijď<br>nás <em>navštívit.</em></h2>
+
+        <div class="contact-info">
+          <div class="contact-block">
+            <div class="contact-label">Adresa</div>
+            <div class="contact-value">
+              [Ulice a číslo]<br>Kňovice [PSČ]
+            </div>
+          </div>
+
+          <div class="contact-block">
+            <div class="contact-label">Telefon &amp; Email</div>
+            <div class="contact-value">
+              <a href="tel:+420000000000">+420 000 000 000</a><br>
+              <a href="mailto:ahoj@nule.cz" style="font-size:22px">ahoj@nule.cz</a>
+            </div>
+          </div>
+
+          <div class="contact-block">
+            <div class="contact-label">Otevírací doba</div>
+            <div class="hours-grid">
+              <div class="hour-row">
+                <span class="hour-day">Pondělí – Pátek</span>
+                <span class="hour-time">8:00 – 18:00</span>
+              </div>
+              <div class="hour-row today">
+                <span class="hour-day">Sobota ← dnes</span>
+                <span class="hour-time">9:00 – 17:00</span>
+              </div>
+              <div class="hour-row">
+                <span class="hour-day">Neděle</span>
+                <span class="hour-time">9:00 – 15:00</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="contact-block">
+            <div class="contact-label">Sleduj nás</div>
+            <div class="contact-value">
+              <a href="#">@nule.bistro</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div class="map-wrap">
+          <div class="map-pin">
+            <svg viewBox="0 0 24 24">
+              <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+              <circle cx="12" cy="10" r="3"/>
+            </svg>
+          </div>
+          <div class="map-label">
+            Bistro Nulè<br>
+            Kňovice
+          </div>
+          <a class="map-link" href="https://maps.google.com" target="_blank">Otevřít v Google Maps ↗</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════
+     FOOTER
+════════════════════════════════════ -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <img class="footer-logo-img" src="images/logo.png" alt="Nulè">
+      <div class="footer-tagline">Bistro, kavárna a gelateria v Kňovicích.</div>
+    </div>
+    <div>
+      <div class="footer-col-title">Navigace</div>
+      <div class="footer-links">
+        <a href="#pribeh">Náš příběh</a>
+        <a href="#nabidka">Nabídka</a>
+        <a href="#sezona">Sezónní speciality</a>
+        <a href="#cenik">Ceník</a>
+        <a href="#galerie">Fotky</a>
+        <a href="#kontakt">Kontakt</a>
+      </div>
+    </div>
+    <div>
+      <div class="footer-col-title">Kde nás najdeš</div>
+      <div class="footer-contact-item">[Ulice a číslo]<br>Kňovice [PSČ]</div>
+      <div class="footer-contact-item" style="margin-top:1rem">Po–Pá: 8:00–18:00<br>So: 9:00–17:00<br>Ne: 9:00–15:00</div>
+      <div class="footer-contact-item" style="margin-top:1rem">ahoj@nule.cz<br>+420 000 000 000</div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span class="footer-copy">&copy; 2025 Bistro Nulè, Kňovice. Všechna práva vyhrazena.</span>
+    <div class="footer-social">
+      <a href="#">Instagram</a>
+      <a href="#">Facebook</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+// Nav shadow on scroll
+const nav = document.getElementById('nav');
+window.addEventListener('scroll', () => {
+  nav.classList.toggle('scrolled', window.scrollY > 20);
+});
+
+// Highlight today in hours
+const days = ['Neděle','Pondělí','Úterý','Středa','Čtvrtek','Pátek','Sobota'];
+const today = days[new Date().getDay()];
+document.querySelectorAll('.hour-day').forEach(el => {
+  const txt = el.textContent;
+  if (txt.includes('Sobota') && today === 'Sobota') return; // already marked
+  if (txt.includes('Neděle') && today === 'Neděle') { el.closest('.hour-row').classList.add('today'); el.textContent += ' ← dnes'; }
+  if ((txt.includes('Pondělí') || txt.includes('Pátek')) && !['Sobota','Neděle'].includes(today)) {
+    const weekdays = ['Pondělí','Úterý','Středa','Čtvrtek','Pátek'];
+    if (weekdays.includes(today)) { el.closest('.hour-row').classList.add('today'); el.textContent = el.textContent.replace('Pondělí – Pátek', 'Pondělí – Pátek ← dnes'); }
+  }
+});
+</script>
+
+</body>
+</html>
